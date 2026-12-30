@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Recipe Cost &amp; Food Cost % Calculator | Unit Converter + Trim Yield</title>
+<meta name="description" content="Free offline browser recipe costing and food cost percentage calculator for restaurants, cafes, bakeries, food trucks, and caterers. Convert lb, oz, kg, g, gal, qt, cup, tbsp, tsp, L, ml, and factor in trim/cooking yield % instantly." />
+<meta name="keywords" content="recipe cost calculator, food cost percentage calculator, menu pricing calculator, restaurant unit converter, trim yield calculator, cafe recipe costing" />
+<meta property="og:title" content="Free Recipe Cost &amp; Food Cost % Calculator — 100% Offline" />
+<meta property="og:description" content="Instant purchase-to-recipe unit conversion with trim yield shrinkage and target menu price recommendations. Zero uploads." />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://mmmarinov.github.io/free-recipe-cost-calculator/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Restaurant & Cafe Recipe Costing & Menu Engineering Engine",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "39.00",
+    "priceCurrency": "USD",
+    "url": "https://marinovmartin.gumroad.com/l/recipe-costing-menu-engine"
+  },
+  "description": "100% offline recipe costing, 13-unit converter with trim yield %, cascading supplier price updates, and Kasavana & Smith Menu Engineering Matrix."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate true food cost percentage with trim yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide pack price by (pack quantity converted to base units multiplied by usable yield %). Multiply by portion quantity in base units, then divide total plate cost by menu price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a healthy target food cost percentage for independent restaurants?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most full-service restaurants and cafes target 25% to 32% food cost, while bakeries and coffee bars typically target 18% to 28% depending on labor and packaging."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --muted:#6E6E73; --border:#E5E5EA; --accent:#0F766E; --navy:#0F172A; --green:#15803D; --amber:#B45309; --red:#B91C1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { background:linear-gradient(135deg,#0F172A 0%,#134E4A 100%); color:#FFF; padding:48px 20px 42px; text-align:center; }
+  header .pill { display:inline-block; background:rgba(20,184,166,.2); border:1px solid rgba(94,234,212,.45); color:#99F6E4; font-size:12px; font-weight:700; padding:4px 13px; border-radius:999px; margin-bottom:14px; text-transform:uppercase; letter-spacing:.06em; }
+  header h1 { font-size:clamp(26px,4vw,42px); max-width:840px; margin:0 auto 12px; line-height:1.15; letter-spacing:-.02em; }
+  header p { color:#CBD5E1; max-width:680px; margin:0 auto 22px; font-size:16px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:10px; font-weight:700; font-size:14px; text-decoration:none; border:none; cursor:pointer; }
+  .btn-main { background:#14B8A6; color:#042F2E; }
+  .btn-ghost { background:rgba(255,255,255,.12); color:#FFF; border:1px solid rgba(255,255,255,.28); }
+  .wrap { max-width:1100px; margin:0 auto; padding:26px 18px 60px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:22px; box-shadow:0 2px 10px rgba(0,0,0,.04); }
+  .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; }
+  @media (max-width:760px) { .kpi-row { grid-template-columns:repeat(2,1fr); } }
+  .kpi { background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .kpi .lbl { font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700; }
+  .kpi .val { font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:4px; }
+  .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
+  @media (max-width:760px) { .grid-4 { grid-template-columns:repeat(2,1fr); } }
+  label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:4px; }
+  input, select { width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:8px; font-size:13.5px; font-variant-numeric:tabular-nums; }
+  .tbl-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+  th { background:var(--navy); color:#FFF; padding:8px 10px; text-align:left; white-space:nowrap; }
+  td { padding:7px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .upsell { background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%); color:#FFF; border-radius:14px; padding:26px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+  .upsell p { color:#CBD5E1; max-width:650px; font-size:14.5px; margin-top:6px; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; }
+  .links a { font-size:12.5px; color:#0F766E; text-decoration:none; padding:4px 10px; background:#F0FDFA; border:1px solid #CCFBF1; border-radius:999px; }
+  footer { text-align:center; padding:28px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <div class="pill">100% Free &bull; Runs Offline In Your Browser</div>
+  <h1>Free Recipe Cost &amp; Food Cost % Calculator<br/>(With 13-Unit Converter &amp; Trim Yield %)</h1>
+  <p>Calculate exact plate cost, usable yield loss, profit per dish, and recommended menu price instantly. Zero logins, zero spreadsheets to break.</p>
+  <div style="display:inline-flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+    <a href="#calc" class="btn btn-main">Calculate a Recipe</a>
+    <a href="https://marinovmartin.gumroad.com/l/recipe-costing-menu-engine?code=LAUNCH20" target="_blank" rel="noopener" class="btn btn-ghost">Get Full Offline Suite ($31.20 w/ LAUNCH20) &rarr;</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="calc" class="card">
+    <h2 style="font-size:18px;margin-bottom:12px;">Quick Plate Cost &amp; Menu Price Estimator</h2>
+    <div class="grid-4">
+      <div><label>Dish Name</label><input id="dishName" value="10oz Ribeye Steak Frites" /></div>
+      <div><label>Menu Price ($)</label><input id="menuPrice" type="number" step="0.25" value="36.00" /></div>
+      <div><label>Target Food Cost %</label><input id="targetFc" type="number" step="1" value="28" /></div>
+      <div><label>Packaging / Q-Factor ($)</label><input id="packCost" type="number" step="0.05" value="0.45" /></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl">Total Plate Cost</div><div class="val" id="kPlate">$0.00</div></div>
+      <div class="kpi"><div class="lbl">Food Cost %</div><div class="val" id="kFc">0.0%</div></div>
+      <div class="kpi"><div class="lbl">Gross Profit / Plate</div><div class="val" id="kProfit">$0.00</div></div>
+      <div class="kpi"><div class="lbl">Target Menu Price</div><div class="val" id="kRec">$0.00</div></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Ingredient</th><th>Pack Price ($)</th><th>Pack Qty</th><th>Buy Unit</th><th>Yield %</th><th>Recipe Qty</th><th>Recipe Unit</th><th class="num">Line Cost</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <button id="addRow" class="btn" style="margin-top:12px;background:#0F172A;color:#FFF;">+ Add Ingredient</button>
+  </section>
+
+  <section class="upsell">
+    <div>
+      <h2>Need Full Pantry Cascades, Menu Engineering &amp; 5-Tab Excel Export?</h2>
+      <p>Upgrade to the <strong>Restaurant &amp; Cafe Recipe Costing &amp; Menu Engineering Engine</strong> — unlimited ingredients, instant price-creep cascade across every dish, Kasavana &amp; Smith Star/Plowhorse/Puzzle/Dog Matrix, batch prep scaler, printable kitchen cost cards, and a zero-macro 5-tab live-formula Excel workbook. One-time $39 license (<strong>$31.20 with code LAUNCH20</strong>).</p>
+    </div>
+    <a href="https://marinovmartin.gumroad.com/l/recipe-costing-menu-engine?code=LAUNCH20" target="_blank" rel="noopener" class="btn btn-main">Get Full Suite — $31.20 &rarr;</a>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:17px;margin-bottom:8px;">Frequently Asked Questions</h2>
+    <h3 style="font-size:14.5px;margin-top:10px;">How does trim yield % change my plate cost?</h3>
+    <p style="font-size:13.5px;color:var(--muted);">Buying a 16 lb ribeye roast at 78% usable yield means you only plate 12.48 lb — raising effective cost per ounce by 28.2% compared to ignoring trim loss.</p>
+    <h3 style="font-size:14.5px;margin-top:10px;">Does this work for bakeries, coffee shops, and food trucks?</h3>
+    <p style="font-size:13.5px;color:var(--muted);">Yes. Convert seamlessly across weight (lb, oz, kg, g), volume (gal, qt, cup, fl oz, tbsp, tsp, L, ml), and count (each).</p>
+  </section>
+</main>
+
+<footer>
+  <div>More Free Offline Small-Business Calculators (100% Browser-Local, Zero Signups):</div>
+  <div class="links">
+    <a href="https://mmmarinov.github.io/free-3-way-match-checker/">3-Way Match Checker</a>
+    <a href="https://mmmarinov.github.io/free-landed-cost-roas-calculator/">Landed Cost &amp; ROAS</a>
+    <a href="https://mmmarinov.github.io/free-burdened-labor-calculator/">Burdened Labor</a>
+    <a href="https://marinovmartin.gumroad.com/l/smb-offline-finance-bundle">Full Offline Bundle</a>
+  </div>
+  <p style="margin-top:14px;">Copyright &copy; 2026 Martin Marinov &bull; Free browser utility powered by zero cloud servers.</p>
+</footer>
+
+<script>
+const UNITS = {
+  lb:{d:"w",b:453.59237}, oz:{d:"w",b:28.349523}, kg:{d:"w",b:1000}, g:{d:"w",b:1},
+  gal:{d:"v",b:3785.41178}, qt:{d:"v",b:946.35295}, cup:{d:"v",b:236.58824}, floz:{d:"v",b:29.57353},
+  tbsp:{d:"v",b:14.78676}, tsp:{d:"v",b:4.92892}, L:{d:"v",b:1000}, ml:{d:"v",b:1}, ea:{d:"c",b:1}
+};
+const unitOpts = u => Object.keys(UNITS).map(k => `<option value="${k}"${k===u?" selected":""}>${k}</option>`).join("");
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const n = v => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+const fmt = v => (v<0?"-":"") + "$" + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+let items = [
+  { name:"Ribeye Steak", pp:218, pq:16, pu:"lb", yld:78, rq:10, ru:"oz" },
+  { name:"Extra Virgin Olive Oil", pp:38, pq:1, pu:"gal", yld:100, rq:2, ru:"tbsp" },
+  { name:"Heavy Cream", pp:5.40, pq:1, pu:"qt", yld:100, rq:2, ru:"floz" }
+];
+
+function calc() {
+  let food = 0;
+  document.querySelectorAll("#rows tr").forEach((tr, i) => {
+    const it = items[i];
+    const pm = UNITS[it.pu] || UNITS.ea, rm = UNITS[it.ru] || UNITS.ea;
+    const cell = tr.querySelector(".lc");
+    if (pm.d !== rm.d) { cell.textContent = "Unit mismatch"; cell.style.color = "#B91C1C"; return; }
+    const usable = Math.max(0.0001, n(it.pq) * pm.b * Math.min(1, Math.max(0.1, n(it.yld)/100)));
+    const lc = (Math.max(0, n(it.pp)) / usable) * (Math.max(0, n(it.rq)) * rm.b);
+    food += lc;
+    cell.textContent = fmt(lc);
+    cell.style.color = "#1D1D1F";
+  });
+  const plate = food + Math.max(0, n(packCost.value));
+  const price = Math.max(0, n(menuPrice.value));
+  const tgt = Math.min(0.85, Math.max(0.05, n(targetFc.value)/100));
+  const fc = price > 0 ? plate / price : 0;
+  kPlate.textContent = fmt(plate);
+  kFc.textContent = (fc*100).toFixed(1) + "%";
+  kFc.style.color = fc > tgt + 0.03 ? "#B91C1C" : fc > tgt ? "#B45309" : "#15803D";
+  kProfit.textContent = fmt(price - plate);
+  kRec.textContent = fmt(plate / tgt);
+}
+
+function render() {
+  rows.innerHTML = items.map((it, i) => `<tr>
+    <td><input data-i="${i}" data-k="name" value="${esc(it.name)}" style="min-width:150px"/></td>
+    <td><input data-i="${i}" data-k="pp" type="number" step="0.01" value="${it.pp}" style="width:80px"/></td>
+    <td><input data-i="${i}" data-k="pq" type="number" step="0.1" value="${it.pq}" style="width:68px"/></td>
+    <td><select data-i="${i}" data-k="pu">${unitOpts(it.pu)}</select></td>
+    <td><input data-i="${i}" data-k="yld" type="number" step="1" value="${it.yld}" style="width:66px"/></td>
+    <td><input data-i="${i}" data-k="rq" type="number" step="0.1" value="${it.rq}" style="width:68px"/></td>
+    <td><select data-i="${i}" data-k="ru">${unitOpts(it.ru)}</select></td>
+    <td class="num lc">$0.00</td>
+    <td><button data-del="${i}" style="border:none;background:none;color:#B91C1C;cursor:pointer;font-weight:700;">&times;</button></td>
+  </tr>`).join("");
+  rows.querySelectorAll("input,select").forEach(el => el.addEventListener("input", e => {
+    const i = +e.target.dataset.i, k = e.target.dataset.k;
+    items[i][k] = (k==="name"||k==="pu"||k==="ru") ? e.target.value : n(e.target.value);
+    calc();
+  }));
+  rows.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", e => {
+    items.splice(+e.target.dataset.del, 1); render();
+  }));
+  calc();
+}
+
+[menuPrice, targetFc, packCost].forEach(el => el.addEventListener("input", calc));
+addRow.addEventListener("click", () => { items.push({ name:"New Ingredient", pp:20, pq:5, pu:"lb", yld:95, rq:4, ru:"oz" }); render(); });
+render();
+</script>
+</body>
+</html>
