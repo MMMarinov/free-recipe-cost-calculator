@@ -41,10 +41,10 @@
     },
     {
       "@type": "Question",
-      "name": "What is a healthy target food cost percentage for independent restaurants?",
+      "name": "What food cost percentage should I target?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most full-service restaurants and cafes target 25% to 32% food cost, while bakeries and coffee bars typically target 18% to 28% depending on labor and packaging."
+        "text": "There is no single right number. It depends on your labor, rent and menu. Pick a target that leaves enough after food to cover your other costs, then compare each dish with it."
       }
     }
   ]
@@ -82,13 +82,14 @@
   .links { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; }
   .links a { font-size:12.5px; color:#0F766E; text-decoration:none; padding:4px 10px; background:#F0FDFA; border:1px solid #CCFBF1; border-radius:999px; }
   footer { text-align:center; padding:28px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); }
+  .hidden{display:none!important}
 </style>
 </head>
 <body>
 <header>
   <div class="pill">100% Free &bull; Runs Offline In Your Browser</div>
   <h1>Free Recipe Cost &amp; Food Cost % Calculator<br/>(With 13-Unit Converter &amp; Trim Yield %)</h1>
-  <p>Calculate exact plate cost, usable yield loss, profit per dish, and recommended menu price instantly. Zero logins, zero spreadsheets to break.</p>
+  <p>Calculate exact plate cost, usable yield loss, profit per dish, and recommended menu price instantly. Zero logins, no spreadsheet to set up.</p>
   <div style="display:inline-flex;flex-wrap:wrap;gap:12px;justify-content:center;">
     <a href="#calc" class="btn btn-main">Calculate a Recipe</a>
     <a href="https://marinovmartin.gumroad.com/l/recipe-costing-menu-engine?code=LAUNCH20" target="_blank" rel="noopener" class="btn btn-ghost">Get Full Offline Suite ($31.20 w/ LAUNCH20) &rarr;</a>
@@ -99,12 +100,13 @@
   <section id="calc" class="card">
     <h2 style="font-size:18px;margin-bottom:12px;">Quick Plate Cost &amp; Menu Price Estimator</h2>
     <div class="grid-4">
-      <div><label>Dish Name</label><input id="dishName" value="10oz Ribeye Steak Frites" /></div>
-      <div><label>Menu Price ($)</label><input id="menuPrice" type="number" step="0.25" value="36.00" /></div>
-      <div><label>Target Food Cost %</label><input id="targetFc" type="number" step="1" value="28" /></div>
-      <div><label>Packaging / Q-Factor ($)</label><input id="packCost" type="number" step="0.05" value="0.45" /></div>
+      <div><label for="dishName">Dish Name</label><input id="dishName" value="10oz Ribeye Steak Frites" /></div>
+      <div><label for="menuPrice">Menu Price ($)</label><input id="menuPrice" type="number" step="0.25" value="36.00" /></div>
+      <div><label for="targetFc">Target Food Cost %</label><input id="targetFc" type="number" step="1" value="28" /></div>
+      <div><label for="packCost">Packaging / Q-Factor ($)</label><input id="packCost" type="number" step="0.05" value="0.45" /></div>
     </div>
 
+    <div id="warn" class="hidden" role="alert" style="background:#FEF3C7;color:#7A5B00;border:1px solid #F4D47C;padding:10px 14px;border-radius:8px;margin:12px 0;font-size:13px;font-weight:600;white-space:pre-line;"></div>
     <div class="kpi-row">
       <div class="kpi"><div class="lbl">Total Plate Cost</div><div class="val" id="kPlate">$0.00</div></div>
       <div class="kpi"><div class="lbl">Food Cost %</div><div class="val" id="kFc">0.0%</div></div>
@@ -124,7 +126,7 @@
   <section class="upsell">
     <div>
       <h2>Need Full Pantry Cascades, Menu Engineering &amp; 5-Tab Excel Export?</h2>
-      <p>Upgrade to the <strong>Restaurant &amp; Cafe Recipe Costing &amp; Menu Engineering Engine</strong> — unlimited ingredients, instant price-creep cascade across every dish, Kasavana &amp; Smith Star/Plowhorse/Puzzle/Dog Matrix, batch prep scaler, printable kitchen cost cards, and a zero-macro 5-tab live-formula Excel workbook. One-time $39 license (<strong>$31.20 with code LAUNCH20</strong>).</p>
+      <p>Upgrade to the <strong>Restaurant &amp; Cafe Recipe Costing &amp; Menu Engineering Engine</strong> — a full ingredient pantry, instant price-creep cascade across every dish, Kasavana &amp; Smith Star/Plowhorse/Puzzle/Dog Matrix, batch prep scaler, printable kitchen cost cards, and a zero-macro 5-tab live-formula Excel workbook. One-time $39 license (<strong>$31.20 with code LAUNCH20</strong>).</p>
     </div>
     <a href="https://marinovmartin.gumroad.com/l/recipe-costing-menu-engine?code=LAUNCH20" target="_blank" rel="noopener" class="btn btn-main">Get Full Suite — $31.20 &rarr;</a>
   </section>
@@ -132,7 +134,7 @@
   <section class="card">
     <h2 style="font-size:17px;margin-bottom:8px;">Frequently Asked Questions</h2>
     <h3 style="font-size:14.5px;margin-top:10px;">How does trim yield % change my plate cost?</h3>
-    <p style="font-size:13.5px;color:var(--muted);">Buying a 16 lb ribeye roast at 78% usable yield means you only plate 12.48 lb — raising effective cost per ounce by 28.2% compared to ignoring trim loss.</p>
+    <p style="font-size:13.5px;color:var(--muted);">Buying a 16 lb ribeye roast at 78% usable yield means you only plate 12.48 lb — raising the real cost per ounce by 28.2%.</p>
     <h3 style="font-size:14.5px;margin-top:10px;">Does this work for bakeries, coffee shops, and food trucks?</h3>
     <p style="font-size:13.5px;color:var(--muted);">Yes. Convert seamlessly across weight (lb, oz, kg, g), volume (gal, qt, cup, fl oz, tbsp, tsp, L, ml), and count (each).</p>
   </section>
@@ -157,7 +159,7 @@ const UNITS = {
 };
 const unitOpts = u => Object.keys(UNITS).map(k => `<option value="${k}"${k===u?" selected":""}>${k}</option>`).join("");
 const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const n = v => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+const warn = document.getElementById("warn");
 const fmt = v => (v<0?"-":"") + "$" + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 
 let items = [
@@ -166,28 +168,34 @@ let items = [
   { name:"Heavy Cream", pp:5.40, pq:1, pu:"qt", yld:100, rq:2, ru:"floz" }
 ];
 
+const num = v => { const t = String(v ?? "").trim(), x = Number(t); return t === "" || !Number.isFinite(x) ? null : x; };
 function calc() {
-  let food = 0;
+  let food = 0; const bad = [];
   document.querySelectorAll("#rows tr").forEach((tr, i) => {
-    const it = items[i];
-    const pm = UNITS[it.pu] || UNITS.ea, rm = UNITS[it.ru] || UNITS.ea;
-    const cell = tr.querySelector(".lc");
-    if (pm.d !== rm.d) { cell.textContent = "Unit mismatch"; cell.style.color = "#B91C1C"; return; }
-    const usable = Math.max(0.0001, n(it.pq) * pm.b * Math.min(1, Math.max(0.1, n(it.yld)/100)));
-    const lc = (Math.max(0, n(it.pp)) / usable) * (Math.max(0, n(it.rq)) * rm.b);
+    const it = items[i], pm = UNITS[it.pu], rm = UNITS[it.ru], cell = tr.querySelector(".lc"), who = it.name.trim() || `Ingredient ${i + 1}`;
+    const pp = num(it.pp), pq = num(it.pq), yld = num(it.yld), rq = num(it.rq);
+    const fail = (short, long) => { cell.textContent = short; cell.style.color = "#B91C1C"; bad.push(`${who}: ${long}`); };
+    if (pp === null || pp < 0 || pq === null || pq <= 0 || rq === null || rq < 0) return fail("Fill in", "enter the pack price, pack quantity and recipe quantity.");
+    if (yld === null || yld <= 0 || yld > 100) return fail("Check yield", "yield must be above 0 and up to 100%.");
+    if (pm.d !== rm.d) return fail("Unit mismatch", `${it.pu} cannot be converted to ${it.ru}. Buy and use it by weight, by volume or by count, not a mix.`);
+    const lc = pp / (pq * pm.b * yld / 100) * rq * rm.b;
     food += lc;
     cell.textContent = fmt(lc);
     cell.style.color = "#1D1D1F";
   });
-  const plate = food + Math.max(0, n(packCost.value));
-  const price = Math.max(0, n(menuPrice.value));
-  const tgt = Math.min(0.85, Math.max(0.05, n(targetFc.value)/100));
-  const fc = price > 0 ? plate / price : 0;
+  const price = num(menuPrice.value), tgt = num(targetFc.value), pack = num(packCost.value);
+  if (price === null || price <= 0) bad.push("Menu Price: enter a price above 0.");
+  if (tgt === null || tgt < 1 || tgt > 100) bad.push("Target Food Cost %: enter a number from 1 to 100.");
+  if (pack === null || pack < 0) bad.push("Packaging: enter a number (0 if none).");
+  warn.classList.toggle("hidden", !bad.length);
+  warn.textContent = bad.length ? "Totals are blank until this is fixed:\n" + bad.join("\n") : "";
+  if (bad.length) { [kPlate, kFc, kProfit, kRec].forEach(k => k.textContent = "—"); kFc.style.color = ""; return; }
+  const plate = food + pack, fc = plate / price * 100;
   kPlate.textContent = fmt(plate);
-  kFc.textContent = (fc*100).toFixed(1) + "%";
-  kFc.style.color = fc > tgt + 0.03 ? "#B91C1C" : fc > tgt ? "#B45309" : "#15803D";
+  kFc.textContent = fc.toFixed(1) + "%";
+  kFc.style.color = fc > tgt + 3 ? "#B91C1C" : fc > tgt ? "#B45309" : "#15803D";
   kProfit.textContent = fmt(price - plate);
-  kRec.textContent = fmt(plate / tgt);
+  kRec.textContent = fmt(plate / (tgt / 100));
 }
 
 function render() {
@@ -200,11 +208,11 @@ function render() {
     <td><input data-i="${i}" data-k="rq" type="number" step="0.1" value="${it.rq}" style="width:68px"/></td>
     <td><select data-i="${i}" data-k="ru">${unitOpts(it.ru)}</select></td>
     <td class="num lc">$0.00</td>
-    <td><button data-del="${i}" style="border:none;background:none;color:#B91C1C;cursor:pointer;font-weight:700;">&times;</button></td>
+    <td><button data-del="${i}" aria-label="Remove ingredient" style="border:none;background:none;color:#B91C1C;cursor:pointer;font-weight:700;">&times;</button></td>
   </tr>`).join("");
   rows.querySelectorAll("input,select").forEach(el => el.addEventListener("input", e => {
     const i = +e.target.dataset.i, k = e.target.dataset.k;
-    items[i][k] = (k==="name"||k==="pu"||k==="ru") ? e.target.value : n(e.target.value);
+    items[i][k] = e.target.value;
     calc();
   }));
   rows.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", e => {
@@ -214,7 +222,7 @@ function render() {
 }
 
 [menuPrice, targetFc, packCost].forEach(el => el.addEventListener("input", calc));
-addRow.addEventListener("click", () => { items.push({ name:"New Ingredient", pp:20, pq:5, pu:"lb", yld:95, rq:4, ru:"oz" }); render(); });
+addRow.addEventListener("click", () => { items.push({ name:"", pp:"", pq:"", pu:"lb", yld:100, rq:"", ru:"oz" }); render(); });
 render();
 </script>
 </body>
